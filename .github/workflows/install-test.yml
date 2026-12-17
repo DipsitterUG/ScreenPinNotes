@@ -1,0 +1,76 @@
+# Proves that the published release really installs and updates, on a clean Windows machine:
+#   a) fresh install through the stable download link, start the app;
+#   b) install the PREVIOUS release, let it update itself through the real GitHub feed to the
+#      latest one, start the result.
+# Runs after every successful Release run on main and on demand. Any failed check fails the run.
+name: Install and update test
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: install-test
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  LATEST_LINK: https://github.com/DipsitterUG/ScreenPinNotes/releases/latest/download/ScreenPinNotes-win-Setup.exe
+
+jobs:
+  install-and-update:
+    # Only after a successful release run; manual runs always.
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Find the latest and the previous release
+        id: rel
+        shell: pwsh
+        run: |
+          $list = gh release list --repo $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases --limit 2 --json tagName | ConvertFrom-Json
+          if (-not $list -or $list.Count -lt 1) { throw "No published release found." }
+          "latest=$($list[0].tagName.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+          if ($list.Count -ge 2) {
+            "previous_tag=$($list[1].tagName)" >> $env:GITHUB_OUTPUT
+            "previous=$($list[1].tagName.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+          } else {
+            Write-Host "::notice::Only one release exists; the update check is skipped."
+          }
+          Write-Host ($list | ConvertTo-Json)
+
+      - name: Fresh install through the stable link, start the app
+        shell: pwsh
+        run: ./.github/scripts/Test-FreshInstall.ps1 -SetupPath $env:LATEST_LINK -ExpectedVersion "${{ steps.rel.outputs.latest }}" -OutDir "$PWD/results"
+
+      - name: Download the previous Setup.exe
+        if: steps.rel.outputs.previous != ''
+        shell: pwsh
+        run: gh release download "${{ steps.rel.outputs.previous_tag }}" --repo $env:GITHUB_REPOSITORY --pattern "ScreenPinNotes-win-Setup.exe" --dir previous
+
+      - name: Update from the previous release to the latest one
+        if: steps.rel.outputs.previous != ''
+        shell: pwsh
+        env:
+          # Only read by the app in --selftest-update mode (anonymous API limit on shared runner IPs).
+          SCREENPINNOTES_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./.github/scripts/Test-Update.ps1 -PreviousSetupPath "$PWD/previous/ScreenPinNotes-win-Setup.exe" -PreviousVersion "${{ steps.rel.outputs.previous }}" -LatestVersion "${{ steps.rel.outputs.latest }}" -OutDir "$PWD/results"
+
+      - name: Upload results and logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: install-test-results
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

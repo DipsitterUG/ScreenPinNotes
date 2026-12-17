@@ -1,3 +1,23 @@
+# ScreenPinNotes (Dipsitter-Fassung)
+
+## Herunterladen und installieren
+
+**[ScreenPinNotes-win-Setup.exe herunterladen](https://github.com/DipsitterUG/ScreenPinNotes/releases/latest/download/ScreenPinNotes-win-Setup.exe)**
+
+1. Datei herunterladen und einmal ausführen. Die Installation braucht keine Administratorrechte.
+2. Windows zeigt eventuell die SmartScreen-Warnung "Der Computer wurde durch Windows geschützt", weil der Installer nicht signiert ist. Auf **"Weitere Informationen"** klicken, dann auf **"Trotzdem ausführen"**.
+3. Deine Notizen liegen in `%AppData%\ScreenPinNotes` und bleiben bei Updates und beim Deinstallieren erhalten.
+4. Updates kommen automatisch: Die App prüft im Hintergrund auf neue Versionen, lädt sie herunter und wendet sie beim nächsten Start an. Es ist nichts weiter zu tun.
+5. Deinstallieren: Windows-Einstellungen, "Apps", ScreenPinNotes.
+
+Jede Änderung auf dem Hauptzweig dieses Repos wird automatisch gebaut, getestet und als neue Version veröffentlicht ([alle Versionen](https://github.com/DipsitterUG/ScreenPinNotes/releases)).
+
+## Lizenzhinweis (GPL-3.0, Abschnitt 5a)
+
+Dies ist eine **geänderte Fassung** von [umineko73/ScreenPinNotes](https://github.com/umineko73/ScreenPinNotes), geändert von der Dipsitter UG (Änderungen ab 17.12.2026, u. a. automatische Updates und eine eigene Release-Pipeline). Das Programm steht wie das Original unter der GNU General Public License Version 3 ([LICENSE](LICENSE)); der Quelltext dieser Fassung ist in diesem Repository öffentlich. Die Änderungen sind in der Git-Historie nachvollziehbar.
+
+---
+
 # ScreenPinNotes
 
 English | [日本語](README.ja.md)

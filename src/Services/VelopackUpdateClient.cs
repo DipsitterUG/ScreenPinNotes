@@ -41,8 +41,15 @@ public sealed class VelopackUpdateClient : IUpdateClient
 {
     public const string RepoUrl = "https://github.com/DipsitterUG/ScreenPinNotes";
 
-    private readonly Lazy<UpdateManager> _manager =
-        new(() => new UpdateManager(new GithubSource(RepoUrl, null, false)));
+    private readonly Lazy<UpdateManager> _manager;
+
+    /// <param name="accessToken">Optional GitHub token. Only the CI self-test passes one (to avoid the
+    /// anonymous rate limit on shared runners); normal use stays anonymous.</param>
+    public VelopackUpdateClient(string? accessToken = null)
+    {
+        var token = string.IsNullOrWhiteSpace(accessToken) ? null : accessToken;
+        _manager = new(() => new UpdateManager(new GithubSource(RepoUrl, token, false)));
+    }
     private UpdateInfo? _found;
 
     public bool IsInstalled => _manager.Value.IsInstalled;
