@@ -7,6 +7,9 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+  # Also startable by hand and by the upstream-sync workflow (pushes made with the default
+  # token do not start pull request runs on their own).
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -43,7 +43,9 @@ public static class Program
         if (options.VersionFile != null)
             return UpdateSelfTest.WriteVersionFile(options.VersionFile, new VelopackUpdateClient());
         if (options.SelfTestUpdateFile != null)
-            return UpdateSelfTest.RunAsync(options.SelfTestUpdateFile, new VelopackUpdateClient())
+            return UpdateSelfTest.RunAsync(options.SelfTestUpdateFile,
+                    // Optional token only in this headless CI mode, against the GitHub rate limit.
+                    new VelopackUpdateClient(Environment.GetEnvironmentVariable("SCREENPINNOTES_GITHUB_TOKEN")))
                 .GetAwaiter().GetResult();
 
         var app = new App();

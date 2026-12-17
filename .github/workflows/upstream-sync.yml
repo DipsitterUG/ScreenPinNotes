@@ -1,0 +1,128 @@
+# Weekly check for new commits in the original project (umineko73/ScreenPinNotes).
+# If there are any, the merge of upstream main is pushed to the branch "upstream-sync" and a
+# pull request into our main is opened (or updated). Nothing is merged automatically: a human
+# decides. Never pushes to main, never pushes upstream tags, uses no personal token.
+# If the merge conflicts, or the branch cannot be pushed (e.g. upstream changed workflow files
+# and the default token may not write those), one issue is opened (or commented) instead.
+name: Upstream sync
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+env:
+  UPSTREAM_URL: https://github.com/umineko73/ScreenPinNotes.git
+  BRANCH: upstream-sync
+  ISSUE_TITLE: "Upstream-Abgleich: Konflikt"
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream main into the sync branch
+        id: merge
+        run: |
+          set -u
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream "$UPSTREAM_URL"
+          git fetch --no-tags upstream main
+          behind=$(git rev-list --count origin/main..upstream/main)
+          echo "Commits in upstream/main that origin/main does not have: $behind"
+          if [ "$behind" -eq 0 ]; then
+            echo "state=uptodate" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git checkout -B "$BRANCH" origin/main
+          if git merge --no-ff --no-edit -m "Merge upstream umineko73/ScreenPinNotes main into the fork" upstream/main; then
+            echo "state=merged" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # We deleted upstream's tag-triggered release workflow; if that is the only conflict, keep it deleted.
+          conflicts=$(git diff --name-only --diff-filter=U)
+          echo "Conflicts:"; echo "$conflicts"
+          if [ "$conflicts" = ".github/workflows/release.yml" ]; then
+            git rm -q .github/workflows/release.yml
+            git commit --no-edit -q
+            echo "state=merged" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s\n' "$conflicts" > "$RUNNER_TEMP/conflicts.txt"
+          git merge --abort
+          echo "state=conflict" >> "$GITHUB_OUTPUT"
+
+      - name: Push the branch
+        id: push
+        if: steps.merge.outputs.state == 'merged'
+        run: |
+          # The branch is owned by this workflow and is rebuilt from main each week.
+          if git push --force origin "HEAD:refs/heads/$BRANCH" 2> "$RUNNER_TEMP/push.err"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            cat "$RUNNER_TEMP/push.err"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update the pull request and start the checks
+        id: pr
+        if: steps.push.outputs.ok == 'true'
+        run: |
+          set -eu
+          n=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          body="Automatic merge of the original project's main (umineko73/ScreenPinNotes) into this fork. Needs a human decision: review the changes, check CI, then merge or close. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$n" ]; then
+            gh pr edit "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
+            echo "Updated pull request #$n"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
+              --title "Upstream-Abgleich: neue Änderungen aus umineko73/ScreenPinNotes" --body "$body"
+          fi
+          # Pushes and pull requests made with the default token do not start workflows by themselves;
+          # manual dispatches are the exception. The checks attach to the branch head and show on the PR.
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+      - name: Report a conflict or a failed push as an issue
+        if: always() && (steps.merge.outputs.state == 'conflict' || steps.push.outputs.ok == 'false' || steps.pr.outcome == 'failure')
+        run: |
+          set -eu
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ "${{ steps.merge.outputs.state }}" = "conflict" ]; then
+            what="Der Merge von umineko73/ScreenPinNotes main hat Konflikte in:"
+            details=$(sed 's/^/- /' "$RUNNER_TEMP/conflicts.txt")
+          elif [ "${{ steps.pr.outcome }}" = "failure" ]; then
+            what="Der Branch upstream-sync wurde gepusht, aber der Pull Request oder die Prüfläufe konnten nicht angelegt werden (Einstellung: Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests):"
+            details="Siehe Lauf."
+          else
+            what="Der Branch upstream-sync konnte nicht gepusht werden (vermutlich hat Upstream Workflow-Dateien geändert, die das Standard-Token nicht schreiben darf):"
+            details=$(sed 's/^/    /' "$RUNNER_TEMP/push.err" | head -20)
+          fi
+          body="$what
+
+          $details
+
+          Lauf: $run_url"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$ISSUE_TITLE\")][0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
+            echo "Commented on issue #$n"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$ISSUE_TITLE" --body "$body"
+          fi

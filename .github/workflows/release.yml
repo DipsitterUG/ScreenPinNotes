@@ -1,64 +1,175 @@
-# v で始まるタグ（例: v0.1.0）を push すると、
-# 自己完結型とランタイム必須の 2 種類の zip
-# （exe とサンプル付箋 SampleNotes\ を同梱）を添付した下書きリリースを作成します。
+# Builds, tests, packs (Velopack) and publishes a release for every change to main.
+#
+# - push to main (app-relevant paths only) or manual run on main: real release.
+# - pull request or manual run on any other branch (or dry_run=true): everything except
+#   the upload, plus a fresh-install check of the locally packed Setup.exe.
+#
+# Version: 1.0.<run number>. Strictly increasing, so installed apps always see it as newer.
+#
+# IMPORTANT: the download link
+#   https://github.com/DipsitterUG/ScreenPinNotes/releases/latest/download/ScreenPinNotes-win-Setup.exe
+# only works because vpk names the installer "<packId>-<channel>-Setup.exe" and the channel is
+# fixed to "win" below. Never change --packId, --channel or the file name checked below
+# without updating the README and the install test.
 name: Release
 
 on:
   push:
-    tags:
-      - "v*"
+    branches: ["main"]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "*.sln"
+      - ".github/workflows/release.yml"
+      - ".github/scripts/**"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/release.yml"
+      - ".github/scripts/**"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and pack only, do not publish a release"
+        type: boolean
+        default: false
+
+# Only one release at a time, never cancelled half way; pull request runs are separate.
+concurrency:
+  group: release-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
+env:
+  REPO_URL: https://github.com/DipsitterUG/ScreenPinNotes
+  VPK_VERSION: "1.2.161" # must match the Velopack package version in src/ScreenPinNotes.csproj
+  CHANNEL: win
+
 jobs:
   release:
     runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A real release only from main; everything else is a dry run.
+      PUBLISH: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) }}
 
     steps:
       - uses: actions/checkout@v7
-
-      # publish.ps1 は zip 名をタグではなく csproj の <Version> から作る。
-      # <Version> の更新を忘れたままタグを打つと、中身は新しいのにファイル名は
-      # 古いバージョンという zip が出来上がるので、ビルドの前に食い違いを止める。
-      # 手動実行（workflow_dispatch）にはタグが無いので、タグ push のときだけ見る。
-      - name: Check the tag matches the project version
-        if: startsWith(github.ref, 'refs/tags/v')
-        shell: pwsh
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          $csproj = Get-Content src/ScreenPinNotes.csproj -Raw
-          if ($csproj -notmatch '<Version>([^<]+)</Version>') {
-            Write-Host "::error::src/ScreenPinNotes.csproj has no <Version> element."
-            exit 1
-          }
-          $version = $Matches[1]
-          if ($env:TAG -ne "v$version") {
-            Write-Host "::error::Tag $($env:TAG) does not match <Version> $version in src/ScreenPinNotes.csproj. Bump the csproj, commit it, then tag that commit."
-            exit 1
-          }
-          Write-Host "tag $($env:TAG) matches <Version> $version"
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "8.0.x"
 
+      - name: Restore
+        run: dotnet restore ScreenPinNotes.sln
+
       - name: Build
-        run: dotnet build -c Release
+        run: dotnet build ScreenPinNotes.sln -c Release --no-restore
 
-      - name: Publish both variants
+      # No release if a single test fails.
+      - name: Test
+        run: dotnet test ScreenPinNotes.sln -c Release --no-build
+
+      - name: Decide version and check the tag
+        id: ver
         shell: pwsh
-        run: ./scripts/publish.ps1
+        run: |
+          $version = "1.0.${{ github.run_number }}"
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+          Write-Host "version $version, publish=$env:PUBLISH"
+          gh release view "v$version" --repo $env:GITHUB_REPOSITORY *> $null
+          $exists = ($LASTEXITCODE -eq 0)
+          if (-not $exists) { git fetch --tags --quiet; $exists = [bool](git tag -l "v$version") }
+          if ($exists -and $env:PUBLISH -eq 'true') {
+            Write-Host "::warning::Release v$version already exists (re-run of an earlier run); skipping."
+            "skip=true" >> $env:GITHUB_OUTPUT
+          } else {
+            "skip=false" >> $env:GITHUB_OUTPUT
+          }
 
-      - name: List artifacts
+      - name: Install vpk
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet tool install --global vpk --version $env:VPK_VERSION
+
+      - name: Publish
+        if: steps.ver.outputs.skip != 'true'
+        run: >
+          dotnet publish src/ScreenPinNotes.csproj -c Release -r win-x64 --self-contained
+          -p:Version=${{ steps.ver.outputs.version }} -p:DebugType=none -o publish
+
+      # The previous release is needed so that vpk can build delta packages.
+      - name: Download previous release (for deltas)
+        if: steps.ver.outputs.skip != 'true'
         shell: pwsh
-        run: Get-ChildItem artifacts -File | Format-Table Name, Length
+        run: |
+          $prev = gh release list --repo $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName'
+          if ($prev) {
+            Write-Host "previous release: $prev"
+            vpk download github --repoUrl $env:REPO_URL --channel $env:CHANNEL --outputDir releases --token $env:GH_TOKEN
+            if ($LASTEXITCODE -ne 0) { throw "vpk download failed" }
+          } else {
+            Write-Host "no previous release: first release, no deltas"
+          }
+          "prev=$prev" >> $env:GITHUB_ENV
 
-      - name: Create draft release
-        uses: softprops/action-gh-release@v3
+      - name: Release notes
+        if: steps.ver.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force releases | Out-Null
+          if ($env:prev) { $range = "$env:prev..HEAD" } else { $range = "-n 30" }
+          $log = git log $range --no-merges --pretty="- %s (%h)"
+          if (-not $log) { $log = "- Rebuild without new commits" }
+          $header = "Changes since " + $(if ($env:prev) { $env:prev } else { "the start" }) + ":"
+          Set-Content releaseNotes.md (@($header, "") + $log) -Encoding utf8
+          Get-Content releaseNotes.md
+
+      - name: Pack
+        if: steps.ver.outputs.skip != 'true'
+        run: >
+          vpk pack --packId ScreenPinNotes --packVersion ${{ steps.ver.outputs.version }}
+          --packDir publish --mainExe ScreenPinNotes.exe --icon src/app.ico
+          --packTitle ScreenPinNotes --packAuthors "Dipsitter UG"
+          --channel $env:CHANNEL --outputDir releases --releaseNotes releaseNotes.md
+
+      - name: Check the produced assets
+        if: steps.ver.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          Get-ChildItem releases | Format-Table Name, Length
+          $v = "${{ steps.ver.outputs.version }}"
+          $expected = @("ScreenPinNotes-win-Setup.exe", "ScreenPinNotes-win-Portable.zip",
+                        "releases.win.json", "ScreenPinNotes-$v-full.nupkg")
+          foreach ($name in $expected) {
+            if (-not (Test-Path "releases/$name")) { throw "Expected asset missing: $name (the stable download link depends on it)" }
+          }
+
+      # Dry run only: prove the packed installer installs and starts.
+      - name: Fresh-install check of the packed Setup.exe (dry run)
+        if: steps.ver.outputs.skip != 'true' && env.PUBLISH != 'true'
+        shell: pwsh
+        run: ./.github/scripts/Test-FreshInstall.ps1 -SetupPath "$PWD/releases/ScreenPinNotes-win-Setup.exe" -ExpectedVersion "${{ steps.ver.outputs.version }}" -OutDir "$PWD/dryrun-results"
+
+      - name: Upload packages (dry run)
+        if: always() && steps.ver.outputs.skip != 'true' && env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v7
         with:
-          files: artifacts/*.zip
-          draft: true
-          generate_release_notes: true
+          name: dry-run-packages
+          path: |
+            releases/
+            dryrun-results/
+          retention-days: 7
+
+      - name: Publish release
+        if: steps.ver.outputs.skip != 'true' && env.PUBLISH == 'true'
+        run: >
+          vpk upload github --repoUrl $env:REPO_URL --channel $env:CHANNEL --outputDir releases
+          --publish --releaseName "ScreenPinNotes ${{ steps.ver.outputs.version }}"
+          --tag ${{ steps.ver.outputs.tag }} --targetCommitish ${{ github.sha }}
+          --token $env:GH_TOKEN
