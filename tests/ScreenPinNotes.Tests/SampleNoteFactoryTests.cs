@@ -109,6 +109,32 @@ public class SampleNoteFactoryTests
     }
 
     [Fact]
+    public void CreateInitialNotes_German_LoadsGermanSamples()
+    {
+        var settings = new AppSettings { Language = "de" };
+        using var temp = new TempDataDirectory();
+        var storage = new StorageService(temp.Path);
+
+        var notes = SampleNoteFactory.CreateInitialNotes(settings, storage);
+
+        Assert.Equal(3, notes.Count);
+        Assert.Equal("Willkommen", notes[0].Title);
+        Assert.False(notes[0].IsHidden);
+        Assert.Contains("Ausgeblendete Notizen", notes[0].Content);
+        notes.RemoveAt(0);
+        Assert.Equal("Markdown-Syntax", notes[0].Title);
+        Assert.Equal("Anleitung", notes[1].Title);
+        Assert.All(notes, note => Assert.True(note.IsReadOnly));
+        Assert.All(notes, note => Assert.True(note.IsHidden));
+        Assert.Contains("## Syntax im Text", notes[0].Content);
+        Assert.Contains("## Erinnerungen", notes[1].Content);
+        Assert.Contains("assets/window-position-guide.png", notes[1].Content);
+        Assert.True(File.Exists(Path.Combine(
+            storage.GetNoteAssetsDirectoryPath(notes[1].Id),
+            "window-position-guide.png")));
+    }
+
+    [Fact]
     public void CreateInitialNotes_DefaultSettingsOnNonJapaneseCulture_LoadsAndCopiesEnglishSamples()
     {
         var original = CultureInfo.CurrentUICulture;

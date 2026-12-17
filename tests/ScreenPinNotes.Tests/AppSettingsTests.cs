@@ -89,6 +89,8 @@ public class AppSettingsTests
     [InlineData("en", "en")]
     [InlineData("EN", "en")]
     [InlineData("ja", "ja")]
+    [InlineData("de", "de")]
+    [InlineData("de-DE", "de")]
     [InlineData("fr", "ja")]
     [InlineData("", "ja")]
     public void Normalize_Language_FallsBackToJapaneseUnlessEnglish(string input, string expected)
@@ -104,6 +106,9 @@ public class AppSettingsTests
     [InlineData("ja-JP", "ja")]
     [InlineData("ja", "ja")]
     [InlineData("en-US", "en")]
+    [InlineData("de-DE", "de")]
+    [InlineData("de-AT", "de")]
+    [InlineData("de", "de")]
     [InlineData("fr-FR", "en")]
     public void GetDefaultLanguage_UsesJapaneseOnlyForJapaneseCulture(string cultureName, string expected)
     {
