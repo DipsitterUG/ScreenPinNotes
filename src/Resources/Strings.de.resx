@@ -1,0 +1,962 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="EditMarkdownLink" xml:space="preserve">
+    <value>Link bearbeiten...</value>
+  </data>
+  <data name="LinkDisplayText" xml:space="preserve">
+    <value>Anzeigetext</value>
+  </data>
+  <data name="InvalidLinkTarget" xml:space="preserve">
+    <value>Gültigen Link ohne Zeilenumbrüche und spitze Klammern eingeben.</value>
+  </data>
+  <data name="IconFavorites" xml:space="preserve">
+    <value>Favoriten</value>
+  </data>
+  <data name="IconEditFavorites" xml:space="preserve">
+    <value>Favoriten bearbeiten</value>
+  </data>
+  <data name="IconEditDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="IconFavoritesHint" xml:space="preserve">
+    <value>Symbol anklicken, um es zur obersten Reihe (Favoriten) hinzuzufügen oder daraus zu entfernen.</value>
+  </data>
+  <data name="IconMore" xml:space="preserve">
+    <value>Weitere Symbole</value>
+  </data>
+  <data name="IconFewer" xml:space="preserve">
+    <value>Weniger anzeigen</value>
+  </data>
+  <data name="IconAddFavorite" xml:space="preserve">
+    <value>Zu Favoriten hinzufügen</value>
+  </data>
+  <data name="IconRemoveFavorite" xml:space="preserve">
+    <value>Aus Favoriten entfernen</value>
+  </data>
+  <data name="IconColors" xml:space="preserve">
+    <value>Farben &amp; Formen</value>
+  </data>
+  <data name="IconPriority" xml:space="preserve">
+    <value>Dringlichkeit &amp; Priorität</value>
+  </data>
+  <data name="IconStatus" xml:space="preserve">
+    <value>Status &amp; Fortschritt</value>
+  </data>
+  <data name="IconNotes" xml:space="preserve">
+    <value>Notizen &amp; Dokumente</value>
+  </data>
+  <data name="IconIdeas" xml:space="preserve">
+    <value>Ideen &amp; Recherche</value>
+  </data>
+  <data name="IconSchedule" xml:space="preserve">
+    <value>Termine &amp; Kommunikation</value>
+  </data>
+  <data name="IconWork" xml:space="preserve">
+    <value>Arbeit &amp; Entwicklung</value>
+  </data>
+  <data name="IconDaily" xml:space="preserve">
+    <value>Alltag</value>
+  </data>
+  <data name="IconAnimals" xml:space="preserve">
+    <value>Tiere</value>
+  </data>
+  <data name="IconOther" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="MarkdownFormatting" xml:space="preserve">
+    <value>Markdown-Formatierung</value>
+  </data>
+  <data name="FormatBold" xml:space="preserve">
+    <value>Fett</value>
+  </data>
+  <data name="FormatItalic" xml:space="preserve">
+    <value>Kursiv</value>
+  </data>
+  <data name="FormatClear" xml:space="preserve">
+    <value>Formatierung entfernen</value>
+  </data>
+  <data name="FormatHighlight" xml:space="preserve">
+    <value>Hervorheben</value>
+  </data>
+  <data name="FormatNumbered" xml:space="preserve">
+    <value>Nummerierte Liste</value>
+  </data>
+  <data name="FormatQuote" xml:space="preserve">
+    <value>Zitat</value>
+  </data>
+  <data name="FormatStrike" xml:space="preserve">
+    <value>Durchgestrichen</value>
+  </data>
+  <data name="FormatCode" xml:space="preserve">
+    <value>Code im Text</value>
+  </data>
+  <data name="FormatHeading1" xml:space="preserve">
+    <value>Überschrift 1</value>
+  </data>
+  <data name="FormatHeading2" xml:space="preserve">
+    <value>Überschrift 2</value>
+  </data>
+  <data name="FormatHeading3" xml:space="preserve">
+    <value>Überschrift 3</value>
+  </data>
+  <data name="FormatBullets" xml:space="preserve">
+    <value>Aufzählung</value>
+  </data>
+  <data name="FormatTasks" xml:space="preserve">
+    <value>Checkliste</value>
+  </data>
+  <data name="FormatLink" xml:space="preserve">
+    <value>Link einfügen/bearbeiten...</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Wiederholen</value>
+  </data>
+  <data name="FontsLoadFailed" xml:space="preserve">
+    <value>Die Schriftarten konnten nicht geladen werden. Bitte erneut versuchen.</value>
+  </data>
+  <data name="FontsLoading" xml:space="preserve">
+    <value>Schriftarten werden geladen…</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="TrayShowAll" xml:space="preserve">
+    <value>Alle Notizen anzeigen</value>
+  </data>
+  <data name="TrayHideAll" xml:space="preserve">
+    <value>Alle Notizen ausblenden</value>
+  </data>
+  <data name="TrayNoteManager" xml:space="preserve">
+    <value>Notizliste...</value>
+  </data>
+  <data name="TrayHiddenNotes" xml:space="preserve">
+    <value>Ausgeblendete Notizen</value>
+  </data>
+  <data name="TrayShowAllHiddenNotes" xml:space="preserve">
+    <value>Alle ausgeblendeten Notizen anzeigen</value>
+  </data>
+  <data name="TrayNoHiddenNotes" xml:space="preserve">
+    <value>(Keine)</value>
+  </data>
+  <data name="TrayNewNote" xml:space="preserve">
+    <value>Neue Notiz</value>
+  </data>
+  <data name="TrayOpenExternalNote" xml:space="preserve">
+    <value>Externe Datei als Notiz öffnen...</value>
+  </data>
+  <data name="TraySettings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="TraySelectNotesRoot" xml:space="preserve">
+    <value>Notizordner wählen...</value>
+  </data>
+  <data name="TrayExportNotes" xml:space="preserve">
+    <value>Notizen exportieren...</value>
+  </data>
+  <data name="TrayImportNotes" xml:space="preserve">
+    <value>Notizen importieren...</value>
+  </data>
+  <data name="TrayStartup" xml:space="preserve">
+    <value>Mit Windows starten</value>
+  </data>
+  <data name="TrayTitlePreviewTooltip" xml:space="preserve">
+    <value>Text im eingeklappten Zustand per Mauszeiger anzeigen</value>
+  </data>
+  <data name="TrayFoldAnimation" xml:space="preserve">
+    <value>Ein-/Ausklappen animieren</value>
+  </data>
+  <data name="TrayFoldButton" xml:space="preserve">
+    <value>Schaltfläche zum Ein-/Ausklappen anzeigen</value>
+  </data>
+  <data name="TrayDoubleClickToToggleView" xml:space="preserve">
+    <value>Doppelklick auf die Titelleiste klappt ein/aus</value>
+  </data>
+  <data name="TrayShowInTaskbar" xml:space="preserve">
+    <value>Fenster jeder Notiz in der Taskleiste anzeigen</value>
+  </data>
+  <data name="TrayClickToggleAll" xml:space="preserve">
+    <value>Alle Notizen anzeigen/ausblenden</value>
+  </data>
+  <data name="TrayClickNewNote" xml:space="preserve">
+    <value>Neue Notiz hinzufügen</value>
+  </data>
+  <data name="TrayLanguage" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="TrayLanguageJapanese" xml:space="preserve">
+    <value>Japanisch</value>
+  </data>
+  <data name="TrayLanguageEnglish" xml:space="preserve">
+    <value>Englisch</value>
+  </data>
+  <data name="TrayDarkMode" xml:space="preserve">
+    <value>Dunkler Modus</value>
+  </data>
+  <data name="TrayAbout" xml:space="preserve">
+    <value>Über ScreenPinNotes</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="SelectNotesRootTitle" xml:space="preserve">
+    <value>Notizordner wählen</value>
+  </data>
+  <data name="SelectNotesRootDescription" xml:space="preserve">
+    <value>Übergeordneten Ordner wählen. Darin werden ein Ordner „ScreenPinNotes“ und dessen Unterordner „notes“ angelegt.</value>
+  </data>
+  <data name="SelectNotesRootChangedTitle" xml:space="preserve">
+    <value>Notizordner geändert</value>
+  </data>
+  <data name="SelectNotesRootChangedMessage" xml:space="preserve">
+    <value>Der Speicherordner wurde geändert. Die Notizen werden jetzt aus dessen Ordner ScreenPinNotes\notes geladen.</value>
+  </data>
+  <data name="InitializeEmptyStorageTitle" xml:space="preserve">
+    <value>Keine Notizen gefunden</value>
+  </data>
+  <data name="InitializeEmptyStorageMessage" xml:space="preserve">
+    <value>Im gewählten Speicherordner wurden keine Notizen gefunden. Die App legt Start-Notizen an und startet damit.</value>
+  </data>
+  <data name="MoveNotesConfirmTitle" xml:space="preserve">
+    <value>Vorhandene Notizen verschieben?</value>
+  </data>
+  <data name="MoveNotesConfirmMessage" xml:space="preserve">
+    <value>Der gewählte Ordner enthält kein ScreenPinNotes\notes.
+
+Ja: Den aktuellen Notizordner in den gewählten Ordner verschieben.
+Nein: Im gewählten Ordner Start-Notizen anlegen. Der aktuelle Notizordner bleibt unverändert.</value>
+  </data>
+  <data name="MoveNotesFailedTitle" xml:space="preserve">
+    <value>Verschieben fehlgeschlagen</value>
+  </data>
+  <data name="MoveNotesFailedMessage" xml:space="preserve">
+    <value>Der Notizordner konnte nicht verschoben werden. Der Speicherordner wurde nicht geändert. Details stehen im Protokoll.</value>
+  </data>
+  <data name="NotesZipFilter" xml:space="preserve">
+    <value>ScreenPinNotes zip (*.zip)|*.zip</value>
+  </data>
+  <data name="ExportNotesTitle" xml:space="preserve">
+    <value>Notizen exportieren</value>
+  </data>
+  <data name="ExportNotesCompletedTitle" xml:space="preserve">
+    <value>Export abgeschlossen</value>
+  </data>
+  <data name="ExportNotesCompletedMessage" xml:space="preserve">
+    <value>Die Notizen wurden exportiert.</value>
+  </data>
+  <data name="ExportNotesFailedTitle" xml:space="preserve">
+    <value>Export fehlgeschlagen</value>
+  </data>
+  <data name="ExportNotesFailedMessage" xml:space="preserve">
+    <value>Die Notizen konnten nicht exportiert werden. Details stehen im Protokoll.</value>
+  </data>
+  <data name="ImportNotesTitle" xml:space="preserve">
+    <value>Notizen importieren</value>
+  </data>
+  <data name="ImportNotesConfirmTitle" xml:space="preserve">
+    <value>Notizen importieren?</value>
+  </data>
+  <data name="ImportNotesConfirmMessage" xml:space="preserve">
+    <value>Notizen aus der gewählten ZIP-Datei importieren. Bei bereits vorhandenen Ordnern wahlweise überschreiben, umbenennen oder überspringen.</value>
+  </data>
+  <data name="ImportNotesCompletedTitle" xml:space="preserve">
+    <value>Import abgeschlossen</value>
+  </data>
+  <data name="ImportNotesCompletedMessage" xml:space="preserve">
+    <value>{0} Notiz(en) importiert. {1} Notiz(en) übersprungen.</value>
+  </data>
+  <data name="ImportNotesFailedTitle" xml:space="preserve">
+    <value>Import fehlgeschlagen</value>
+  </data>
+  <data name="ImportNotesFailedMessage" xml:space="preserve">
+    <value>Die Notizen konnten nicht importiert werden. Die aktuellen Notizen blieben unverändert. Details stehen im Protokoll.</value>
+  </data>
+  <data name="ExternalNoteFileFilter" xml:space="preserve">
+    <value>Markdown-/Text-/Protokolldateien (*.md;*.txt;*.log)|*.md;*.txt;*.log|Alle Dateien (*.*)|*.*</value>
+  </data>
+  <data name="ExternalNoteFileTooLargeTitle" xml:space="preserve">
+    <value>Datei zu groß</value>
+  </data>
+  <data name="ExternalNoteFileTooLargeMessage" xml:space="preserve">
+    <value>Diese Datei ist zu groß, um als Notiz geöffnet zu werden (Grenze: 20 MB).</value>
+  </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>Über ScreenPinNotes</value>
+  </data>
+  <data name="AboutDescription" xml:space="preserve">
+    <value>Eine Haftnotiz-App für den Windows-11-Desktop.</value>
+  </data>
+  <data name="AboutLicense" xml:space="preserve">
+    <value>Lizenz: GNU General Public License v3.0</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="NoMemo" xml:space="preserve">
+    <value>(Kein Text)</value>
+  </data>
+  <data name="EditBodyTooltip" xml:space="preserve">
+    <value>Doppelklick zum Bearbeiten</value>
+  </data>
+  <data name="EditLockBodyTooltip" xml:space="preserve">
+    <value>Bearbeitung ist gesperrt</value>
+  </data>
+  <data name="EditLock" xml:space="preserve">
+    <value>Bearbeitung sperren</value>
+  </data>
+  <data name="EditLockNotice" xml:space="preserve">
+    <value>Bearbeitung ist gesperrt</value>
+  </data>
+  <data name="FileDropAsCopyNotice" xml:space="preserve">
+    <value>Loslassen, um in diese Notiz zu kopieren (mit Umschalttaste stattdessen verknüpfen)</value>
+  </data>
+  <data name="FileDropAsLinkNotice" xml:space="preserve">
+    <value>Loslassen, um mit der Datei am Originalort zu verknüpfen</value>
+  </data>
+  <data name="FileChipCopyHint" xml:space="preserve">
+    <value>Eine Kopie in dieser Notiz. Klicken zum Öffnen</value>
+  </data>
+  <data name="FileChipLinkHint" xml:space="preserve">
+    <value>Bleibt am Originalort. Klicken zum Öffnen</value>
+  </data>
+  <data name="FileChipMissing" xml:space="preserve">
+    <value>Diese Datei ist nicht mehr vorhanden</value>
+  </data>
+  <data name="FileChipMissingMessage" xml:space="preserve">
+    <value>Diese Datei ist nicht mehr vorhanden:
+
+{0}</value>
+  </data>
+  <data name="FileChipOpen" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="FileChipOpenWith" xml:space="preserve">
+    <value>Öffnen mit...</value>
+  </data>
+  <data name="EditInDrawio" xml:space="preserve">
+    <value>In draw.io bearbeiten</value>
+  </data>
+  <data name="DrawioNotFound" xml:space="preserve">
+    <value>draw.io wurde auf diesem PC nicht gefunden. Es installieren oder in settings.json unter DrawioPath den Pfad zu draw.io.exe angeben.</value>
+  </data>
+  <data name="CopyImage" xml:space="preserve">
+    <value>Bild kopieren</value>
+  </data>
+  <data name="CopyImageFile" xml:space="preserve">
+    <value>Bilddatei kopieren</value>
+  </data>
+  <data name="CopyImageFailed" xml:space="preserve">
+    <value>Das Bild konnte nicht kopiert werden</value>
+  </data>
+  <data name="FileChipOpenTitle" xml:space="preserve">
+    <value>Datei öffnen</value>
+  </data>
+  <data name="FileChipExecutableConfirm" xml:space="preserve">
+    <value>Diese Datei kann Programme auf dem PC ausführen. Trotzdem öffnen?
+
+{0}</value>
+  </data>
+  <data name="ImageImportFailed" xml:space="preserve">
+    <value>Die Bilddatei konnte nicht hinzugefügt werden</value>
+  </data>
+  <data name="EditLockDeleteBlockedTitle" xml:space="preserve">
+    <value>Bearbeitung gesperrt</value>
+  </data>
+  <data name="EditLockDeleteBlockedMessage" xml:space="preserve">
+    <value>Diese Notiz ist gesperrt und kann nicht gelöscht werden.</value>
+  </data>
+  <data name="NoteContentTooLarge" xml:space="preserve">
+    <value>Größenlimit für den Text: {0}</value>
+  </data>
+  <data name="TitleFallbackTooltip" xml:space="preserve">
+    <value>Leer lassen, um die erste Textzeile anzuzeigen</value>
+  </data>
+  <data name="AddNoteTooltip" xml:space="preserve">
+    <value>Neue Notiz hinzufügen</value>
+  </data>
+  <data name="TopmostTooltip" xml:space="preserve">
+    <value>Immer im Vordergrund</value>
+  </data>
+  <data name="FoldTooltip" xml:space="preserve">
+    <value>Ein-/Ausklappen</value>
+  </data>
+  <data name="FontSmallerTooltip" xml:space="preserve">
+    <value>Textschrift verkleinern (aktuell {0} pt)</value>
+  </data>
+  <data name="FontLargerTooltip" xml:space="preserve">
+    <value>Textschrift vergrößern (aktuell {0} pt)</value>
+  </data>
+  <data name="TitleSmallerTooltip" xml:space="preserve">
+    <value>Titelschrift verkleinern (aktuell {0} pt)</value>
+  </data>
+  <data name="TitleLargerTooltip" xml:space="preserve">
+    <value>Titelschrift vergrößern (aktuell {0} pt)</value>
+  </data>
+  <data name="FontTooltip" xml:space="preserve">
+    <value>Schriftart ändern</value>
+  </data>
+  <data name="ChangeIcon" xml:space="preserve">
+    <value>Symbol ändern</value>
+  </data>
+  <data name="ChangeColor" xml:space="preserve">
+    <value>Farbe ändern</value>
+  </data>
+  <data name="IconTooltip" xml:space="preserve">
+    <value>Symbol ändern</value>
+  </data>
+  <data name="NoIconTooltip" xml:space="preserve">
+    <value>Kein Symbol</value>
+  </data>
+  <data name="ColorTooltip" xml:space="preserve">
+    <value>Farbe ändern</value>
+  </data>
+  <data name="SettingsColorPalette" xml:space="preserve"><value>Farbpalette</value></data>
+  <data name="SettingsColorPaletteHint" xml:space="preserve"><value>Die Farben, die in der Farbauswahl für Notizen angeboten werden. Bereits eingefärbte Notizen behalten ihre Farbe.</value></data>
+  <data name="ColorPaletteClassic" xml:space="preserve"><value>Haftnotiz</value></data>
+  <data name="ColorPaletteModern" xml:space="preserve"><value>Modern</value></data>
+  <data name="ColorPaletteSoft" xml:space="preserve"><value>Sanft</value></data>
+  <data name="ColorPaletteCustom" xml:space="preserve"><value>Benutzerdefiniert</value></data>
+  <data name="CustomColorTooltip" xml:space="preserve"><value>Benutzerdefinierte Farben (die Titelleiste ist der etwas dunklere Hintergrund)</value></data>
+  <data name="CustomBackgroundColor" xml:space="preserve"><value>Hintergrund</value></data>
+  <data name="CustomAccentColor" xml:space="preserve"><value>Akzentfarbe</value></data>
+  <data name="CustomColorEdit" xml:space="preserve"><value>Eigene Farben bearbeiten...</value></data>
+  <data name="CustomColorDialogTitle" xml:space="preserve"><value>Eigene Farben</value></data>
+  <data name="CustomColorChange" xml:space="preserve"><value>Ändern...</value></data>
+  <data name="CustomColorPreviewTitle" xml:space="preserve"><value>Titel</value></data>
+  <data name="CustomColorPreviewText" xml:space="preserve"><value>So sieht die Notiz aus.</value></data>
+  <data name="CustomAccentColorDisabledTooltip" xml:space="preserve"><value>Die Akzentfarbe gilt für den Streifen bei ausgeblendeter Titelleiste. Zum Ändern die Titelleiste ausblenden.</value></data>
+  <data name="DoneEditingLabel" xml:space="preserve">
+    <value>✓ Fertig</value>
+  </data>
+  <data name="DoneEditingTooltip" xml:space="preserve">
+    <value>Bearbeitung beenden (Strg+Eingabe)</value>
+  </data>
+  <data name="Cut" xml:space="preserve">
+    <value>Ausschneiden</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="CopyTitle" xml:space="preserve">
+    <value>Titel kopieren</value>
+  </data>
+  <data name="Paste" xml:space="preserve">
+    <value>Einfügen</value>
+  </data>
+  <data name="PasteMarkdownLink" xml:space="preserve">
+    <value>Als Markdown-Link einfügen</value>
+  </data>
+  <data name="MarkdownLinkLabelTitle" xml:space="preserve">
+    <value>Markdown-Link</value>
+  </data>
+  <data name="MarkdownLinkLabelPrompt" xml:space="preserve">
+    <value>Anzeigetext des Links:</value>
+  </data>
+  <data name="PasteExcelTable" xml:space="preserve">
+    <value>Tabelle aus Excel einfügen</value>
+  </data>
+  <data name="PasteExcelTableWithHeader" xml:space="preserve">
+    <value>Erste Zeile als Kopfzeile</value>
+  </data>
+  <data name="PasteExcelTableWithoutHeader" xml:space="preserve">
+    <value>Ohne Kopfzeile</value>
+  </data>
+  <data name="CopyExcelTable" xml:space="preserve">
+    <value>Tabelle für Excel kopieren</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Alles auswählen</value>
+  </data>
+  <data name="OpenLink" xml:space="preserve">
+    <value>Zum Link gehen</value>
+  </data>
+  <data name="CopyLink" xml:space="preserve">
+    <value>Link kopieren</value>
+  </data>
+  <data name="ConvertLink" xml:space="preserve">
+    <value>In Markdown-Link umwandeln</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Notiz löschen</value>
+  </data>
+  <data name="UnlinkExternalNote" xml:space="preserve">
+    <value>Notiz löschen (Originaldatei bleibt)</value>
+  </data>
+  <data name="HideNote" xml:space="preserve">
+    <value>Notiz ausblenden</value>
+  </data>
+  <data name="DuplicateNote" xml:space="preserve">
+    <value>Notiz duplizieren</value>
+  </data>
+  <data name="EditTitle" xml:space="preserve">
+    <value>Titel bearbeiten</value>
+  </data>
+  <data name="HideTitleBar" xml:space="preserve">
+    <value>Titelleiste ausblenden</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsNoteDefaults" xml:space="preserve">
+    <value>Standard für neue Notizen</value>
+  </data>
+  <data name="SettingsNoteDefaultsHint" xml:space="preserve">
+    <value>Gilt für Notizen, die über das Infobereichsymbol erstellt werden. Wer über das „+“ einer vorhandenen Notiz eine neue anlegt, übernimmt stattdessen deren Aussehen.</value>
+  </data>
+  <data name="SettingsDefaultColor" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="SettingsDefaultFont" xml:space="preserve">
+    <value>Schriftart</value>
+  </data>
+  <data name="SettingsDefaultFontSize" xml:space="preserve">
+    <value>Schriftgröße</value>
+  </data>
+  <data name="SettingsDefaultIcon" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="SettingsDefaultIconNone" xml:space="preserve">
+    <value>(keins)</value>
+  </data>
+  <data name="SettingsDefaultTitleBarHidden" xml:space="preserve">
+    <value>Titelleiste ausblenden</value>
+  </data>
+  <data name="SettingsAppearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="SettingsBehavior" xml:space="preserve">
+    <value>Verhalten</value>
+  </data>
+  <data name="SettingsData" xml:space="preserve">
+    <value>Daten</value>
+  </data>
+  <data name="SettingsNotesRoot" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="SpineHandleTooltip" xml:space="preserve">
+    <value>Titelleiste ausgeblendet. Hier ziehen, um die Notiz zu verschieben</value>
+  </data>
+  <data name="MoveNoteTooltip" xml:space="preserve">
+    <value>Ziehen, um die Notiz zu verschieben</value>
+  </data>
+  <data name="EditingBadge" xml:space="preserve">
+    <value>Bearbeitung</value>
+  </data>
+  <data name="ZOrder" xml:space="preserve">
+    <value>Ebene</value>
+  </data>
+  <data name="Opacity" xml:space="preserve">
+    <value>Deckkraft</value>
+  </data>
+  <data name="OpacityTooltip" xml:space="preserve">
+    <value>Bei 100 % ist die Notiz undurchsichtig. Niedrigere Werte machen sie durchscheinender.</value>
+  </data>
+  <data name="ResetPositionSeparation" xml:space="preserve">
+    <value>An eingeklappte Position angleichen</value>
+  </data>
+  <data name="ResetPositionSeparationTooltip" xml:space="preserve">
+    <value>Verschiebt die ausgeklappte Notiz an ihre eingeklappte Position und hält beide Positionen künftig synchron.</value>
+  </data>
+  <data name="PositionSeparatedTooltip" xml:space="preserve">
+    <value>Eingeklappte und ausgeklappte Position werden getrennt gespeichert</value>
+  </data>
+  <data name="ExternalFile" xml:space="preserve">
+    <value>Externe Datei</value>
+  </data>
+  <data name="ExternalFileAutoRefresh" xml:space="preserve">
+    <value>Änderungen erscheinen automatisch</value>
+  </data>
+  <data name="ExternalFilePolling" xml:space="preserve">
+    <value>Auf Änderungen prüfen</value>
+  </data>
+  <data name="ExternalFileLastRefreshed" xml:space="preserve">
+    <value>Zuletzt aktualisiert</value>
+  </data>
+  <data name="OpenExternalFile" xml:space="preserve">
+    <value>Externe Datei öffnen</value>
+  </data>
+  <data name="OpenExternalFolder" xml:space="preserve">
+    <value>Dateiordner öffnen</value>
+  </data>
+  <data name="ExternalTailMode" xml:space="preserve">
+    <value>Tail-Modus (springt zum Ende)</value>
+  </data>
+  <data name="ExternalTailModeTooltip" xml:space="preserve">
+    <value>Zeigt nur die letzten Zeilen und folgt neuen Zeilen, wenn die Datei wächst. Ideal für Protokolle.</value>
+  </data>
+  <data name="ExternalTailModeLineCount" xml:space="preserve">
+    <value>Zeige die letzten {0} Zeilen</value>
+  </data>
+  <data name="ConvertExternalToNormal" xml:space="preserve">
+    <value>In bearbeitbare Notiz umwandeln</value>
+  </data>
+  <data name="ConvertExternalToNormalTooltip" xml:space="preserve">
+    <value>Übernimmt den Inhalt als bearbeitbare Notiz und beendet die Verbindung zur externen Datei. Die Originaldatei bleibt erhalten.</value>
+  </data>
+  <data name="ReminderMenu" xml:space="preserve">
+    <value>Erinnerung...</value>
+  </data>
+  <data name="ReminderDialogTitle" xml:space="preserve">
+    <value>Erinnerung</value>
+  </data>
+  <data name="ReminderDialogDescription" xml:space="preserve">
+    <value>Festlegen, wann und wie erinnert wird. Bei Wiederholungen ist das Datum der Starttag.</value>
+  </data>
+  <data name="ReminderDate" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="ReminderTime" xml:space="preserve">
+    <value>Uhrzeit</value>
+  </data>
+  <data name="ReminderAfter5" xml:space="preserve">
+    <value>In 5 Min.</value>
+  </data>
+  <data name="ReminderAfter15" xml:space="preserve">
+    <value>In 15 Min.</value>
+  </data>
+  <data name="ReminderAfter60" xml:space="preserve">
+    <value>In 1 Std.</value>
+  </data>
+  <data name="ReminderTomorrow" xml:space="preserve">
+    <value>Morgen 9:00</value>
+  </data>
+  <data name="ReminderClear" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="ReminderInvalid" xml:space="preserve">
+    <value>Gültiges Datum und gültige Uhrzeit eingeben.</value>
+  </data>
+  <data name="ReminderCleared" xml:space="preserve">
+    <value>Erinnerung gelöscht</value>
+  </data>
+  <data name="ReminderSetMessage" xml:space="preserve">
+    <value>Erinnerung: {0}</value>
+  </data>
+  <data name="ReminderDueTitle" xml:space="preserve">
+    <value>Erinnerung</value>
+  </data>
+  <data name="ReminderDueMessage" xml:space="preserve">
+    <value>Zeitpunkt der Erinnerung: {0}</value>
+  </data>
+  <data name="ReminderDismiss" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="ReminderSnooze5" xml:space="preserve">
+    <value>5 Min.</value>
+  </data>
+  <data name="ReminderSnooze15" xml:space="preserve">
+    <value>15 Min.</value>
+  </data>
+  <data name="ReminderSnooze60" xml:space="preserve">
+    <value>1 Std.</value>
+  </data>
+  <data name="BringToFront" xml:space="preserve">
+    <value>In den Vordergrund</value>
+  </data>
+  <data name="SendToBack" xml:space="preserve">
+    <value>In den Hintergrund</value>
+  </data>
+  <data name="ImageSmaller" xml:space="preserve">
+    <value>Bild verkleinern</value>
+  </data>
+  <data name="ImageLarger" xml:space="preserve">
+    <value>Bild vergrößern</value>
+  </data>
+  <data name="ImageOriginal" xml:space="preserve">
+    <value>Originalgröße (100 %)</value>
+  </data>
+  <data name="ImageSizeMenu" xml:space="preserve"><value>Bildgröße</value></data>
+  <data name="RemoveImageWidth" xml:space="preserve">
+    <value>Bildgröße auf automatisch zurücksetzen</value>
+  </data>
+  <data name="FitWindowToImage" xml:space="preserve">
+    <value>Notiz an dieses Bild anpassen</value>
+  </data>
+  <data name="FitWindowToImages" xml:space="preserve">
+    <value>Notiz an Bilder anpassen</value>
+  </data>
+  <data name="DetachImageFromNote" xml:space="preserve">
+    <value>Bild aus Notiz entfernen</value>
+  </data>
+  <data name="DeleteImageFile" xml:space="preserve">
+    <value>Auch Bilddatei löschen</value>
+  </data>
+  <data name="DeleteImageFileConfirmTitle" xml:space="preserve">
+    <value>Bilddatei löschen</value>
+  </data>
+  <data name="DeleteImageFileConfirmMessage" xml:space="preserve">
+    <value>Dieses Bild aus der Notiz entfernen und die Bilddatei löschen?</value>
+  </data>
+  <data name="DeleteExternalImageFileBlocked" xml:space="preserve">
+    <value>Nur in dieser Notiz gespeicherte Bilddateien können gelöscht werden.</value>
+  </data>
+  <data name="BodySize" xml:space="preserve">
+    <value>Text {0:0} pt</value>
+  </data>
+  <data name="TitleSize" xml:space="preserve">
+    <value>Titel {0:0} pt</value>
+  </data>
+  <data name="DragMoveNoSnap" xml:space="preserve">
+    <value>Verschieben: ohne Einrasten</value>
+  </data>
+  <data name="DragMoveSeparate" xml:space="preserve">
+    <value>Verschieben: nur aktueller Zustand</value>
+  </data>
+  <data name="DragMoveSeparateNoSnap" xml:space="preserve">
+    <value>Verschieben: nur aktueller Zustand, ohne Einrasten</value>
+  </data>
+  <data name="NoteManagerTitle" xml:space="preserve">
+    <value>Notizen</value>
+  </data>
+  <data name="NoteManagerSearch" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="NoteManagerSearchPlaceholder" xml:space="preserve">
+    <value>Titel, Text und Pfade durchsuchen</value>
+  </data>
+  <data name="NoteManagerShow" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="NoteManagerHide" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="NoteManagerDelete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="NoteManagerRefresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="NoteManagerTypeNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="NoteManagerTypeExternal" xml:space="preserve">
+    <value>Externe Datei</value>
+  </data>
+  <data name="NoteManagerVisible" xml:space="preserve">
+    <value>Sichtbar</value>
+  </data>
+  <data name="NoteManagerHidden" xml:space="preserve">
+    <value>Ausgeblendet</value>
+  </data>
+  <data name="NoteManagerTitleColumn" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="NoteManagerTypeColumn" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="NoteManagerStateColumn" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="NoteManagerUpdatedColumn" xml:space="preserve">
+    <value>Geändert</value>
+  </data>
+  <data name="NoteManagerSnippetColumn" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="NoteManagerReminderColumn" xml:space="preserve">
+    <value>Erinnerung</value>
+  </data>
+  <data name="NoteManagerPathColumn" xml:space="preserve">
+    <value>Pfad</value>
+  </data>
+  <data name="NoteManagerNoSelection" xml:space="preserve">
+    <value>Zuerst eine Notiz auswählen.</value>
+  </data>
+  <data name="DeleteNoteFailedMessage" xml:space="preserve"><value>Die Notiz konnte nicht gelöscht werden. Möglicherweise verwendet eine andere App (z. B. der Explorer oder ein Bildbearbeitungsprogramm) eine ihrer Dateien. Diese App schließen und erneut versuchen.</value></data>
+  <data name="DeleteConfirmTitle" xml:space="preserve">
+    <value>Notiz löschen</value>
+  </data>
+  <data name="DeleteConfirmMessage" xml:space="preserve">
+    <value>Diese Notiz löschen?</value>
+  </data>
+  <data name="DeleteConfirmMessageWithAssets" xml:space="preserve">
+    <value>Diese Notiz löschen? In der Notiz gespeicherte Bilder werden ebenfalls gelöscht.</value>
+  </data>
+  <data name="UnlinkExternalConfirmMessage" xml:space="preserve">
+    <value>Diese Notiz löschen? Die verknüpfte Originaldatei wird nicht gelöscht.</value>
+  </data>
+  <data name="SettingsTitleBar" xml:space="preserve"><value>Titelleiste</value></data>
+  <data name="SettingsNoteCorner" xml:space="preserve"><value>Eckenradius</value></data>
+  <data name="SettingsNoteCornerSquare" xml:space="preserve"><value>Eckig</value></data>
+  <data name="SettingsNoteBorder" xml:space="preserve"><value>Rahmenfarbe</value></data>
+  <data name="SettingsNoteBorderNone" xml:space="preserve"><value>Keine</value></data>
+  <data name="SettingsNoteBorderGray" xml:space="preserve"><value>Grau</value></data>
+  <data name="SettingsNoteBorderNoteColor" xml:space="preserve"><value>Notizfarbe</value></data>
+  <data name="SettingsIconColor" xml:space="preserve"><value>Symbolfarbe</value></data>
+  <data name="SettingsMarkdown" xml:space="preserve"><value>Markdown</value></data>
+  <data name="SettingsJoinMarkdownLines" xml:space="preserve"><value>Aufeinanderfolgende Zeilen zu einem Absatz verbinden</value></data>
+  <data name="SettingsMonochromeIcons" xml:space="preserve"><value>Einfarbig anzeigen</value></data>
+  <data name="SettingsTitleBarSpine" xml:space="preserve"><value>Markierung bei ausgeblendeter Titelleiste</value></data>
+  <data name="SettingsShowTitleBarSpine" xml:space="preserve"><value>Streifen am linken Rand anzeigen</value></data>
+  <data name="SettingsTitleBarSpineWidth" xml:space="preserve"><value>Streifenbreite</value></data>
+  <data name="SettingsTitleBarSpineStyle" xml:space="preserve"><value>Streifenposition</value></data>
+  <data name="SettingsTitleBarSpineStyleInset" xml:space="preserve"><value>Mit Abstand zum Rand</value></data>
+  <data name="SettingsTitleBarSpineStyleEdge" xml:space="preserve"><value>Direkt am Rand</value></data>
+  <data name="SettingsTitleBarSpineInset" xml:space="preserve"><value>Abstand zum Rand</value></data>
+  <data name="SettingsTitleBarSpineOnImage" xml:space="preserve"><value>Bei reinen Bildnotizen</value></data>
+  <data name="SettingsTitleBarSpineOnImageGutter" xml:space="preserve"><value>Neben dem Bild</value></data>
+  <data name="SettingsTitleBarSpineOnImageOverlay" xml:space="preserve"><value>Über dem Bild</value></data>
+  <data name="SettingsTitleBarSpineOnImageHidden" xml:space="preserve"><value>Streifen ausblenden</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Design</value></data>
+  <data name="SettingsReminder" xml:space="preserve"><value>Erinnerungen</value></data>
+  <data name="SettingsBringReminderNoteToFront" xml:space="preserve"><value>Blinkende Erinnerungsnotiz in den Vordergrund holen</value></data>
+  <data name="SettingsReminderSound" xml:space="preserve"><value>Erinnerungston</value></data>
+  <data name="SettingsReminderSoundPreview" xml:space="preserve"><value>Abspielen</value></data>
+  <data name="SettingsReminderSoundHint" xml:space="preserve"><value>Auswahl aus den Windows-Klängen. Ob ein Ton erklingt, wird je Erinnerung festgelegt.</value></data>
+  <data name="SettingsReminderAlertSeconds" xml:space="preserve"><value>Dauer von Blinken und Ton (Sekunden)</value></data>
+  <data name="SettingsReminderAlertSecondsHint" xml:space="preserve"><value>Ein Klick auf die Notiz oder ein Tastendruck beendet Blinken und Ton sofort.</value></data>
+  <data name="SettingsStartup" xml:space="preserve"><value>Start</value></data>
+  <data name="SettingsFolding" xml:space="preserve"><value>Ein-/Ausklappen</value></data>
+  <data name="SettingsExternalFiles" xml:space="preserve"><value>Externe Dateien</value></data>
+  <data name="SettingsExternalFileMinRefreshInterval" xml:space="preserve"><value>Mindestabstand der Aktualisierung (ms)</value></data>
+  <data name="SettingsExternalFileTailLineCount" xml:space="preserve"><value>Anzahl der Endzeilen</value></data>
+  <data name="SettingsExternalFileBackgroundCheckInterval" xml:space="preserve"><value>Prüfintervall (ms, 0 = aus)</value></data>
+  <data name="SettingsBackup" xml:space="preserve"><value>Sicherung</value></data>
+  <data name="ReminderRepeat" xml:space="preserve"><value>Wiederholen</value></data>
+  <data name="ReminderRepeatNone" xml:space="preserve"><value>Einmalig</value></data>
+  <data name="ReminderRepeatDaily" xml:space="preserve"><value>Täglich</value></data>
+  <data name="ReminderRepeatWeekly" xml:space="preserve"><value>Wöchentlich</value></data>
+  <data name="ReminderRepeatMonthly" xml:space="preserve"><value>Monatlich</value></data>
+  <data name="ReminderMonthlyHint" xml:space="preserve"><value>Tag des Monats. In kürzeren Monaten gilt der letzte Tag.</value></data>
+  <data name="ReminderWeek1" xml:space="preserve"><value>1. Woche</value></data>
+  <data name="ReminderWeek2" xml:space="preserve"><value>2. Woche</value></data>
+  <data name="ReminderWeek3" xml:space="preserve"><value>3. Woche</value></data>
+  <data name="ReminderWeek4" xml:space="preserve"><value>4. Woche</value></data>
+  <data name="ReminderWeek5" xml:space="preserve"><value>5. Woche</value></data>
+  <data name="ReminderLastDay" xml:space="preserve"><value>Letzter Tag</value></data>
+  <data name="ReminderWeeksHint" xml:space="preserve"><value>Die Woche ergibt sich daraus, das wievielte Mal der Wochentag im Monat vorkommt (Tag 1–7 ist die 1. Woche).</value></data>
+  <data name="ReminderWindowsNotification" xml:space="preserve"><value>Windows-Benachrichtigung</value></data>
+  <data name="ReminderShowAlert" xml:space="preserve"><value>Zusätzlich Hinweisfenster mit Schlummerfunktion öffnen</value></data>
+  <data name="ReminderRunningHint" xml:space="preserve"><value>ScreenPinNotes im Infobereich weiterlaufen lassen. Verpasste Erinnerungen erscheinen beim Fortsetzen einmalig. Ob Banner angezeigt werden, regeln die Windows-Benachrichtigungseinstellungen.</value></data>
+  <data name="ReminderChooseOptions" xml:space="preserve"><value>Eine Benachrichtigungsart wählen, bei wöchentlichen Erinnerungen außerdem mindestens einen Wochentag.</value></data>
+  <data name="ReminderFutureRequired" xml:space="preserve"><value>Datum und Uhrzeit in der Zukunft wählen.</value></data>
+  <data name="SettingsTaskbar" xml:space="preserve"><value>Taskleiste</value></data>
+  <data name="SettingsTrayClick" xml:space="preserve"><value>Klick auf das Infobereichsymbol</value></data>
+  <data name="SearchPlain" xml:space="preserve"><value>Einfacher Text</value></data>
+  <data name="SearchWildcard" xml:space="preserve"><value>Platzhalter</value></data>
+  <data name="SearchRegex" xml:space="preserve"><value>Regex</value></data>
+  <data name="SearchInvalid" xml:space="preserve"><value>Ungültiges Suchmuster oder Zeitüberschreitung bei der Suche. Ausdruck vereinfachen.</value></data>
+  <data name="NoteManagerSelectionHint" xml:space="preserve"><value>Strg/Umschalt + Klick wählt mehrere Notizen aus. Auch ausgeblendete Notizen behalten ihre Ebenenreihenfolge.</value></data>
+  <data name="ReminderZeroMinutes" xml:space="preserve"><value>Auf :00 runden</value></data>
+  <data name="SearchHistoryHint" xml:space="preserve"><value>Suchbegriff eingeben oder aus dem Verlauf wählen. Eingabetaste oder Verlassen des Felds speichert ihn (die letzten 30).</value></data>
+  <data name="ReminderAdd5" xml:space="preserve"><value>+5 Min.</value></data>
+  <data name="ReminderAdd10" xml:space="preserve"><value>+10 Min.</value></data>
+  <data name="ReminderAdd60" xml:space="preserve"><value>+1 Std.</value></data>
+  <data name="ReminderResetNow" xml:space="preserve"><value>Jetzt</value></data>
+  <data name="ReminderAdjustHint" xml:space="preserve"><value>Addiert zu Datum und Uhrzeit oben. Um ab jetzt zu rechnen, zuerst auf „Jetzt“ setzen und dann Zeit addieren.</value></data>
+  <data name="NoteManagerClearSearch" xml:space="preserve"><value>Suche löschen</value></data>
+  <data name="LayerSort" xml:space="preserve"><value>Sortierung: Ebenen (vorne zuerst)</value></data>
+  <data name="TitleSortAsc" xml:space="preserve"><value>Titel: A → Z</value></data>
+  <data name="TitleSortDesc" xml:space="preserve"><value>Titel: Z → A</value></data>
+  <data name="UpdatedSortNew" xml:space="preserve"><value>Geändert: neueste zuerst</value></data>
+  <data name="UpdatedSortOld" xml:space="preserve"><value>Geändert: älteste zuerst</value></data>
+  <data name="LayerUp" xml:space="preserve"><value>↑ Nach oben</value></data>
+  <data name="LayerDown" xml:space="preserve"><value>↓ Nach unten</value></data>
+  <data name="LayerSortHint" xml:space="preserve"><value>Spaltenköpfe anklicken zum Sortieren, erneut anklicken zum Umkehren. Zum Ändern der Reihenfolge die Spalte „Ebene“ anklicken und die Suche löschen. Immer im Vordergrund stehende Notizen bleiben über normalen Notizen.</value></data>
+  <data name="NoteManagerLockColumn" xml:space="preserve"><value>Sperre</value></data>
+  <data name="NoteManagerLocked" xml:space="preserve"><value>Gesperrt</value></data>
+  <data name="NoteManagerUnlocked" xml:space="preserve"><value>Frei</value></data>
+  <data name="SettingsNewNoteHotkey" xml:space="preserve"><value>Tastenkombination für neue Notiz</value></data>
+  <data name="HotkeyHint" xml:space="preserve"><value>Tasten drücken, um sie sofort zu verwenden (Strg oder Alt + Buchstabe, Ziffer oder F-Taste). Standard: Ctrl+Alt+N</value></data>
+  <data name="HotkeyInvalid" xml:space="preserve"><value>Strg oder Alt mit einem Buchstaben, einer Ziffer oder einer F-Taste (außer F12) kombinieren.</value></data>
+  <data name="HotkeyUnavailable" xml:space="preserve"><value>Die Tastenkombination konnte nicht registriert werden. Möglicherweise wird sie von einer anderen App verwendet. In den Einstellungen eine andere Kombination wählen.</value></data>
+  <data name="HotkeyApply" xml:space="preserve"><value>Übernehmen</value></data>
+  <data name="HotkeyDefault" xml:space="preserve"><value>Standard verwenden</value></data>
+  <data name="HotkeyDisable" xml:space="preserve"><value>Deaktivieren</value></data>
+  <data name="HotkeyDisabled" xml:space="preserve"><value>Tastenkombination deaktiviert.</value></data>
+  <data name="HotkeyApplied" xml:space="preserve"><value>Tastenkombination gespeichert und aktiv.</value></data>
+  <data name="SettingsStartHidden" xml:space="preserve"><value>Mit ausgeblendeten Notizen starten (im Infobereich warten)</value></data>
+  <data name="TrayNewNoteFromClipboard" xml:space="preserve"><value>Neue Notiz aus Zwischenablage</value></data>
+  <data name="SettingsClipboardNoteHotkey" xml:space="preserve"><value>Tastenkombination für Notiz aus Zwischenablage</value></data>
+  <data name="ClipboardHotkeyHint" xml:space="preserve"><value>Erstellt eine Notiz aus dem Text oder Bild in der Zwischenablage. Standard: Ctrl+Alt+Shift+N</value></data>
+  <data name="ClipboardNoteEmpty" xml:space="preserve"><value>Die Zwischenablage enthält keinen Text und kein Bild, aus dem sich eine Notiz erstellen ließe.</value></data>
+  <data name="ReminderFlashNote" xml:space="preserve"><value>Notiz {0} Sekunden blinken lassen (zeigt auch ausgeblendete Notizen)</value></data>
+  <data name="ReminderPlaySound" xml:space="preserve"><value>Ton {0} Sekunden wiederholen (Auswahl in den Einstellungen)</value></data>
+  <data name="UndoTooltip" xml:space="preserve"><value>Rückgängig (Strg+Z)</value></data>
+  <data name="RedoTooltip" xml:space="preserve"><value>Wiederholen (Strg+Y)</value></data>
+  <data name="MarkdownProperties" xml:space="preserve"><value>Eigenschaften</value></data>
+  <data name="ImportConflictTitle" xml:space="preserve"><value>Ordner existiert bereits</value></data>
+  <data name="ImportConflictMessage" xml:space="preserve"><value>Der Ordner „{1}“ der Notiz „{0}“ existiert bereits. „Überschreiben“ ersetzt Inhalt und Anhänge. „Umbenennen“ vergibt automatisch einen neuen Ordnernamen und behält beide Notizen.</value></data>
+  <data name="ImportConflictOverwrite" xml:space="preserve"><value>Überschreiben</value></data>
+  <data name="ImportConflictRename" xml:space="preserve"><value>Umbenennen (beide behalten)</value></data>
+  <data name="ImportConflictSkip" xml:space="preserve"><value>Nicht importieren</value></data>
+  <data name="ReminderStatusCurrent" xml:space="preserve"><value>Aktuelle Einstellung</value></data>
+  <data name="ReminderStatusOn" xml:space="preserve"><value>Erinnerung: EIN</value></data>
+  <data name="ReminderStatusOff" xml:space="preserve"><value>Erinnerung: AUS</value></data>
+  <data name="ReminderStatusOffHint" xml:space="preserve"><value>Für diese Notiz ist noch keine Erinnerung eingerichtet.</value></data>
+  <data name="ReminderSummaryNext" xml:space="preserve"><value>Nächste</value></data>
+  <data name="ReminderSummaryRepeat" xml:space="preserve"><value>Wiederholung</value></data>
+  <data name="ReminderSummaryNotify" xml:space="preserve"><value>Hinweis</value></data>
+  <data name="ReminderSummarySeparator" xml:space="preserve"><value>, </value></data>
+  <data name="ReminderSummaryWeeksFormat" xml:space="preserve"><value> ({0})</value></data>
+  <data name="ReminderSummaryMonthDay" xml:space="preserve"><value>Tag {0}</value></data>
+  <data name="ReminderMethodNotification" xml:space="preserve"><value>Windows-Benachrichtigung</value></data>
+  <data name="ReminderMethodAlert" xml:space="preserve"><value>Hinweisfenster</value></data>
+  <data name="ReminderMethodFlash" xml:space="preserve"><value>Notiz blinkt</value></data>
+  <data name="ReminderMethodSound" xml:space="preserve"><value>Ton</value></data>
+  <data name="SettingsShowFoldedPositionGhost" xml:space="preserve">
+    <value>Bei ausgeklappter Notiz mit getrennten Positionen anzeigen, wohin sie sich einklappt</value>
+  </data>
+  <data name="FoldedGhostTooltip" xml:space="preserve">
+    <value>Beim Einklappen kehrt die Notiz hierher zurück
+Klicken: hier einklappen
+Ziehen: eingeklappte Position verschieben</value>
+  </data>
+  <data name="StorageSettingsLoadFailed" xml:space="preserve"><value>Die Einstellungen konnten nicht gelesen werden. Die Originaldatei wurde gesichert, bevor die Standardwerte gespeichert wurden. Details stehen im Anwendungsprotokoll.</value></data>
+  <data name="StorageNotesLoadFailed" xml:space="preserve"><value>Einige Notizen konnten nicht gelesen werden. Ihre Dateien wurden beibehalten. Details stehen im Anwendungsprotokoll.</value></data>
+  <data name="SettingsThemeLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="SettingsThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="SettingsThemeSystem" xml:space="preserve"><value>Systemeinstellung verwenden</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="ImportNotesConfirmButton" xml:space="preserve"><value>Importieren</value></data>
+  <data name="MoveNotesConfirmButton" xml:space="preserve"><value>Verschieben</value></data>
+  <data name="MoveNotesDeclineButton" xml:space="preserve"><value>Nicht verschieben</value></data>
+  <data name="FileChipOpenButton" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="DeleteButton" xml:space="preserve"><value>Löschen</value></data>
+  <data name="SizeGroupBody" xml:space="preserve"><value>Text</value></data>
+  <data name="SizeGroupTitle" xml:space="preserve"><value>Titel</value></data>
+  <data name="NoteDeletedToast" xml:space="preserve"><value>„{0}“ gelöscht</value></data>
+  <data name="Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="UntitledNote" xml:space="preserve"><value>Unbenannte Notiz</value></data>
+  <data name="NoteManagerMore" xml:space="preserve"><value>Weitere Aktionen</value></data>
+  <data name="NoteManagerEmpty" xml:space="preserve"><value>Noch keine Notizen. Oben rechts mit „Neue Notiz“ eine anlegen.</value></data>
+  <data name="NoteManagerNoMatch" xml:space="preserve"><value>Keine passenden Notizen.</value></data>
+  <data name="NoteManagerLayerDisabledHint" xml:space="preserve"><value>Nach „Ebene“ sortieren und die Suche löschen, um die Reihenfolge zu ändern.</value></data>
+  <data name="ReminderSnoozeLabel" xml:space="preserve"><value>Schlummern</value></data>
+  <data name="ReminderOpenNote" xml:space="preserve"><value>Notiz öffnen</value></data>
+  <data name="ReminderResetNowTooltip" xml:space="preserve"><value>Datum und Uhrzeit auf jetzt setzen</value></data>
+  <data name="ReminderZeroMinutesTooltip" xml:space="preserve"><value>Datum und Stunde beibehalten und die Minuten auf 00 setzen</value></data>
+  <data name="ReminderAddTooltip" xml:space="preserve"><value>Addiert zu Datum und Uhrzeit oben (ab jetzt, wenn der Zeitpunkt in der Vergangenheit liegt)</value></data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>Nach Updates suchen</value>
+  </data>
+  <data name="TrayRestartToUpdate" xml:space="preserve">
+    <value>Jetzt neu starten und aktualisieren (v{0})</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Update v{0} ist bereit. Im Infobereichsmenü „Jetzt neu starten und aktualisieren“ wählen, oder es wird beim nächsten Beenden der App installiert.</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Die App ist auf dem neuesten Stand.</value>
+  </data>
+  <data name="UpdateNotInstalled" xml:space="preserve">
+    <value>Updates gibt es nur in der installierten Version.</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Die Suche nach Updates ist fehlgeschlagen. Bitte später erneut versuchen.</value>
+  </data>
+  <data name="AboutModifiedBy" xml:space="preserve">
+    <value>Geändert und vertrieben von Dipsitter UG. Originalprojekt von umineko73: https://github.com/umineko73/ScreenPinNotes</value>
+  </data>
+</root>

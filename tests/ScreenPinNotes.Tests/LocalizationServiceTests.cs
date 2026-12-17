@@ -13,6 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+using System.IO;
 using ScreenPinNotes.Services;
 
 namespace ScreenPinNotes.Tests;
@@ -22,6 +23,9 @@ public class LocalizationServiceTests
     [Theory]
     [InlineData("ja", "はい")]
     [InlineData("ja-JP", "はい")]
+    [InlineData("de", "Ja")]
+    [InlineData("de-DE", "Ja")]
+    [InlineData("de-AT", "Ja")]
     [InlineData("en-US", "Yes")]
     [InlineData("fr", "Yes")]
     public void TranslatesWithParentAndEnglishFallback(string culture, string expected)
@@ -175,5 +179,62 @@ public class LocalizationServiceTests
     {
         Assert.Contains("*.log", LocalizationService.T("ExternalNoteFileFilter", "en"));
         Assert.Contains("*.log", LocalizationService.T("ExternalNoteFileFilter", "ja"));
+    }
+
+    [Fact]
+    public void DiscoversCompiledGermanResources()
+    {
+        var german = Assert.Single(LocalizationService.Languages, language => language.Code == "de");
+        Assert.Equal("Deutsch", german.NativeName);
+        Assert.Equal("Einstellungen", LocalizationService.T("SettingsTitle", "de"));
+        Assert.Equal("Text 15 pt", string.Format(LocalizationService.T("BodySize", "de"), 15));
+        Assert.Contains("*.log", LocalizationService.T("ExternalNoteFileFilter", "de"));
+    }
+
+    // 言語ファイルがすべて英語のキーを漏れなく持ち、書式指定子が一致していることの確認。
+    // 新しい言語を追加したときも自動的に対象になる。
+    [Fact]
+    public void EveryLanguageFileHasAllKeysAndMatchingPlaceholders()
+    {
+        var resources = FindResourcesDirectory();
+        var english = ReadResx(Path.Combine(resources, "Strings.resx"));
+        var files = Directory.GetFiles(resources, "Strings.*.resx");
+        Assert.Contains(files, f => Path.GetFileName(f) == "Strings.de.resx");
+        Assert.Contains(files, f => Path.GetFileName(f) == "Strings.ja.resx");
+
+        foreach (var file in files)
+        {
+            var translated = ReadResx(file);
+            var name = Path.GetFileName(file);
+            Assert.True(english.Keys.Except(translated.Keys).Count() == 0,
+                $"{name} is missing: {string.Join(", ", english.Keys.Except(translated.Keys))}");
+            Assert.True(translated.Keys.Except(english.Keys).Count() == 0,
+                $"{name} has unknown keys: {string.Join(", ", translated.Keys.Except(english.Keys))}");
+            foreach (var (key, value) in english)
+            {
+                Assert.True(
+                    Placeholders(value).SequenceEqual(Placeholders(translated[key])),
+                    $"{name}: placeholders differ for {key}");
+                Assert.True(
+                    value.Count(c => c == '\n') == translated[key].Count(c => c == '\n'),
+                    $"{name}: line breaks differ for {key}");
+            }
+        }
+    }
+
+    private static IEnumerable<string> Placeholders(string text)
+        => System.Text.RegularExpressions.Regex.Matches(text, @"\{[^}]*\}").Select(m => m.Value).OrderBy(v => v, StringComparer.Ordinal);
+
+    private static Dictionary<string, string> ReadResx(string path)
+        => System.Xml.Linq.XDocument.Load(path).Root!.Elements("data")
+            .ToDictionary(e => (string)e.Attribute("name")!, e => (string?)e.Element("value") ?? "");
+
+    private static string FindResourcesDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "ScreenPinNotes.sln")))
+            dir = dir.Parent;
+        Assert.NotNull(dir);
+        return Path.Combine(dir!.FullName, "src", "Resources");
     }
 }

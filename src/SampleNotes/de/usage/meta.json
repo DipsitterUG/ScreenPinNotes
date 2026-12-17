@@ -1,0 +1,11 @@
+{
+  "X": 825,
+  "Y": 150,
+  "Width": 585,
+  "Height": 660,
+  "Title": "Anleitung",
+  "ColorKey": "yellow",
+  "Icon": "💡",
+  "IsReadOnly": true,
+  "IsHidden": true
+}
