@@ -43,6 +43,7 @@ public partial class App : System.Windows.Application, INoteWindowHost
     private readonly DispatcherTimer _reminderTimer = new();
     private readonly ReminderDelivery _reminderDelivery = new();
     private bool _shuttingDown;
+    private UpdateService? _updates;
     private GlobalNoteHotkey? _newNoteHotkey;
     private GlobalNoteHotkey? _clipboardNoteHotkey;
     public string NewNoteHotkeyError { get; private set; } = "";
@@ -182,6 +183,10 @@ public partial class App : System.Windows.Application, INoteWindowHost
         ForgetLastActiveNote();
 
         StartReminderTimer();
+
+        // 自動更新（インストール版のみ。それ以外では何もしない）。ここまでの起動処理には触れない。
+        _updates = UpdateService.CreateDefault();
+        _updates.StartBackground();
     }
 
     /// <summary>
@@ -343,9 +348,55 @@ public partial class App : System.Windows.Application, INoteWindowHost
         TrayMenuEntry.Separator,
         new(LocalizationService.T("TraySettings"), ShowSettingsWindow, UiIcons.Settings),
         TrayMenuEntry.Separator,
+        .. BuildUpdateEntries(),
         new(LocalizationService.T("TrayAbout"), ShowAboutWindow, UiIcons.Info),
         new(LocalizationService.T("TrayExit"), ExitApp, UiIcons.Power),
     ];
+
+    // ─── 自動更新 ───────────────────────────────────────────────
+
+    /// <summary>インストール版のバージョン（Velopack）。それ以外はアセンブリのバージョン。</summary>
+    public string CurrentVersion => AppVersion.Resolve(_updates?.CurrentVersion);
+
+    private IEnumerable<TrayMenuEntry> BuildUpdateEntries()
+    {
+        if (_updates?.ReadyVersion is { } ready)
+            yield return new(string.Format(LocalizationService.T("TrayRestartToUpdate"), ready),
+                RestartToUpdate, UiIcons.Reset);
+        yield return new(LocalizationService.T("TrayCheckUpdates"), CheckForUpdatesFromTray, UiIcons.Refresh);
+    }
+
+    private async void CheckForUpdatesFromTray()
+    {
+        try
+        {
+            var result = _updates == null
+                ? new UpdateCheckResult(UpdateCheckStatus.NotInstalled)
+                : await _updates.CheckNowAsync();
+            ShowTrayNotice(result.Status switch
+            {
+                UpdateCheckStatus.Ready => string.Format(LocalizationService.T("UpdateReady"), result.Version),
+                UpdateCheckStatus.UpToDate => LocalizationService.T("UpdateUpToDate"),
+                UpdateCheckStatus.NotInstalled => LocalizationService.T("UpdateNotInstalled"),
+                _ => LocalizationService.T("UpdateCheckFailed"),
+            });
+        }
+        catch (Exception ex)
+        {
+            ErrorReporter.ReportNonFatal("Check for updates", ex);
+        }
+    }
+
+    /// <summary>更新を適用して再起動する。更新は終了後に Velopack の更新ツールが適用する。</summary>
+    private void RestartToUpdate()
+    {
+        if (_updates == null || !_updates.TryScheduleApply(restart: true))
+        {
+            ShowTrayNotice(LocalizationService.T("UpdateCheckFailed"));
+            return;
+        }
+        ShutdownApp();
+    }
 
     private TrayMenuEntry BuildHiddenNotesEntry()
     {
@@ -1446,6 +1497,13 @@ public partial class App : System.Windows.Application, INoteWindowHost
 
     private void ExitApp()
     {
+        // 更新をダウンロード済みなら、終了後に（再起動せずに）適用して次回起動で新しい版にする。
+        _updates?.TryScheduleApply(restart: false);
+        ShutdownApp();
+    }
+
+    private void ShutdownApp()
+    {
         _shuttingDown = true;
         FlushAndSave();
         _trayIcon?.Dispose();
@@ -1455,6 +1513,7 @@ public partial class App : System.Windows.Application, INoteWindowHost
     protected override void OnExit(ExitEventArgs e)
     {
         _shuttingDown = true;
+        _updates?.Dispose();
         _reminderTimer.Stop();
         _screenLayoutTimer.Stop();
         Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;

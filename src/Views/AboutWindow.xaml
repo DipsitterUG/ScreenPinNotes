@@ -33,11 +33,12 @@
 
         <TextBlock x:Name="DescriptionText" Margin="0,0,0,12" TextWrapping="Wrap"/>
         <TextBlock Text="Copyright (C) 2026 umineko73" Margin="0,0,0,4"/>
-        <TextBlock x:Name="LicenseText" Margin="0,0,0,12" TextWrapping="Wrap"/>
+        <TextBlock x:Name="LicenseText" Margin="0,0,0,4" TextWrapping="Wrap"/>
+        <TextBlock x:Name="ModifiedText" Margin="0,0,0,12" TextWrapping="Wrap"/>
 
         <TextBlock Margin="0,0,0,20">
             <Hyperlink x:Name="RepoLink" RequestNavigate="RepoLink_RequestNavigate">
-                https://github.com/umineko73/ScreenPinNotes
+                https://github.com/DipsitterUG/ScreenPinNotes
             </Hyperlink>
         </TextBlock>
 

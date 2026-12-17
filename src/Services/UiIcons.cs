@@ -67,4 +67,5 @@ public static class UiIcons
     public const string ArrowDown = "\uE74B";
     public const string Ringer = "";      // reminders
     public const string More = "\uE712";
+    public const string Refresh = "\uE72C";    // Refresh: check for updates
 }
