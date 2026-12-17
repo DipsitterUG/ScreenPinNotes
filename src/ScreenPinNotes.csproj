@@ -10,16 +10,20 @@
     <RootNamespace>ScreenPinNotes</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- Program.cs が入口。Velopack は WPF が始まる前に VelopackApp.Build().Run() を
+         呼ぶ必要があるので、App.xaml が生成する Main ではなく自前の Main を使う。 -->
+    <StartupObject>ScreenPinNotes.Program</StartupObject>
   </PropertyGroup>
 
   <PropertyGroup>
     <Version>0.2.17</Version>
     <Authors>umineko73</Authors>
+    <Company>Dipsitter UG</Company>
     <Product>ScreenPinNotes</Product>
     <Description>Windows 11 向けのデスクトップ付箋アプリ</Description>
     <Copyright>Copyright (C) 2026 umineko73</Copyright>
     <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/umineko73/ScreenPinNotes</RepositoryUrl>
+    <RepositoryUrl>https://github.com/DipsitterUG/ScreenPinNotes</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,6 +36,7 @@
          tools\EmojiAssets。埋め込みリソースなので exe 1つで完結する。 -->
     <EmbeddedResource Include="Resources\Emoji\*.png" />
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
   <ItemGroup>

@@ -932,4 +932,25 @@ No: create initial notes in the selected folder. The current notes folder will r
   <data name="ReminderResetNowTooltip" xml:space="preserve"><value>Set the date and time to now</value></data>
   <data name="ReminderZeroMinutesTooltip" xml:space="preserve"><value>Keep the date and hour and set the minutes to 00</value></data>
   <data name="ReminderAddTooltip" xml:space="preserve"><value>Adds to the date and time above (from now if it is in the past)</value></data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="TrayRestartToUpdate" xml:space="preserve">
+    <value>Restart now to update (v{0})</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Update v{0} is ready. Choose "Restart now to update" in the tray menu, or it will be installed the next time you exit the app.</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>You are up to date.</value>
+  </data>
+  <data name="UpdateNotInstalled" xml:space="preserve">
+    <value>Updates are only available in the installed version.</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check for updates. Please try again later.</value>
+  </data>
+  <data name="AboutModifiedBy" xml:space="preserve">
+    <value>Modified and distributed by Dipsitter UG. Original project by umineko73: https://github.com/umineko73/ScreenPinNotes</value>
+  </data>
 </root>

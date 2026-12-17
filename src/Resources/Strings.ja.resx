@@ -932,4 +932,25 @@
   <data name="ReminderResetNowTooltip" xml:space="preserve"><value>日時を今の時刻にします</value></data>
   <data name="ReminderZeroMinutesTooltip" xml:space="preserve"><value>日付と時はそのままで、分を00にします</value></data>
   <data name="ReminderAddTooltip" xml:space="preserve"><value>入力中の日時に足します（過去の日時なら今から）</value></data>
+  <data name="TrayCheckUpdates" xml:space="preserve">
+    <value>更新を確認</value>
+  </data>
+  <data name="TrayRestartToUpdate" xml:space="preserve">
+    <value>今すぐ再起動して更新 (v{0})</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>更新 v{0} の準備ができました。トレイメニューの「今すぐ再起動して更新」を選ぶか、アプリを終了すると適用されます。</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>最新の状態です。</value>
+  </data>
+  <data name="UpdateNotInstalled" xml:space="preserve">
+    <value>更新はインストール版でのみ利用できます。</value>
+  </data>
+  <data name="UpdateCheckFailed" xml:space="preserve">
+    <value>更新を確認できませんでした。しばらくしてからもう一度お試しください。</value>
+  </data>
+  <data name="AboutModifiedBy" xml:space="preserve">
+    <value>Dipsitter UG が改変して配布しています。元のプロジェクト: umineko73 (https://github.com/umineko73/ScreenPinNotes)</value>
+  </data>
 </root>

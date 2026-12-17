@@ -14,7 +14,6 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System.Diagnostics;
-using System.Reflection;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
@@ -24,7 +23,7 @@ namespace ScreenPinNotes.Views;
 
 public partial class AboutWindow : Window
 {
-    private const string RepoUrl = "https://github.com/umineko73/ScreenPinNotes";
+    private const string RepoUrl = Services.VelopackUpdateClient.RepoUrl;
 
     public AboutWindow()
     {
@@ -32,17 +31,12 @@ public partial class AboutWindow : Window
         ControlTheme.Apply(this, App.Current.Settings.IsDarkTheme, dialog: true);
         Title = LocalizationService.T("AboutTitle");
         AppIconImage.Source = LoadAppIconImage();
-        VersionText.Text = "v" + GetVersionString();
+        VersionText.Text = "v" + App.Current.CurrentVersion;
         DescriptionText.Text = LocalizationService.T("AboutDescription");
         LicenseText.Text = LocalizationService.T("AboutLicense");
+        ModifiedText.Text = LocalizationService.T("AboutModifiedBy");
         RepoLink.NavigateUri = new Uri(RepoUrl);
         CloseButton.Content = LocalizationService.T("Close");
-    }
-
-    private static string GetVersionString()
-    {
-        var v = Assembly.GetExecutingAssembly().GetName().Version;
-        return v == null ? "" : $"{v.Major}.{v.Minor}.{v.Build}";
     }
 
     // タスクトレイのアイコンと同じ app.ico を、画像として表示できる形に変換する
